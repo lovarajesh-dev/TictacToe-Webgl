@@ -1,25 +1,42 @@
 <!DOCTYPE html>
 <html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | TicTacToeDemo</title>
-  </head>
-  <body style="margin:0; padding:0; border:0; width:100%; height:100vh; overflow:hidden; background:#171c25">
-    <canvas id="unity-canvas" width=960 height=600 style="position:fixed; top:0; left:0; width:100%; height:100%; display:block; background:#171c25"></canvas>
-    <script src="Build/WebglBuilds.loader.js"></script>
-    <script>
-      createUnityInstance(document.querySelector("#unity-canvas"), {
-        dataUrl: "Build/WebglBuilds.data",
-        frameworkUrl: "Build/WebglBuilds.framework.js",
-        codeUrl: "Build/WebglBuilds.wasm",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "DefaultCompany",
-        productName: "TicTacToeDemo",
-        productVersion: "0.1",
-        // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
-        // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
-      });
-    </script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>TicTacToeDemo</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #171c25; }
+    /* The canvas always fills whatever it is embedded in (window, iframe, phone). */
+    #unity-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: block; background: #171c25; }
+    #loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
+               align-items: center; justify-content: center; color: #cfd8d3; font: 16px system-ui, Segoe UI, sans-serif; }
+    #bar { width: 220px; height: 6px; margin-top: 12px; background: #2b3340; border-radius: 3px; overflow: hidden; }
+    #fill { height: 100%; width: 0; background: #2b8f75; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading"><div id="loading-text">Loading game...</div><div id="bar"><div id="fill"></div></div></div>
+
+  <script src="Build/WebglBuilds.loader.js"></script>
+  <script>
+    var loading = document.getElementById("loading");
+    var fill = document.getElementById("fill");
+    createUnityInstance(document.querySelector("#unity-canvas"), {
+      dataUrl: "Build/WebglBuilds.data",
+      frameworkUrl: "Build/WebglBuilds.framework.js",
+      codeUrl: "Build/WebglBuilds.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "TicTacToeDemo",
+      productVersion: "0.1",
+    }, function (progress) {
+      fill.style.width = (progress * 100) + "%";
+    }).then(function () {
+      loading.style.display = "none";
+    }).catch(function (message) {
+      document.getElementById("loading-text").textContent = "Failed to load: " + message;
+    });
+  </script>
+</body>
 </html>
