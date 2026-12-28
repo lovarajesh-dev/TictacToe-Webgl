@@ -35,7 +35,7 @@
     <div id="ad-slot"></div>
   </div>
 
-  <script src="Build/WebglBuilds.loader.js"></script>
+  <script src="Build/TictacToe.loader.js"></script>
   <script>
     var ADS_ENABLED = false;                       // flip to true when a real ad tag is in #ad-slot
     var preview = /[?&]ads=preview/.test(location.search);
@@ -47,9 +47,9 @@
     var loading = document.getElementById("loading");
     var fill = document.getElementById("fill");
     createUnityInstance(document.querySelector("#unity-canvas"), {
-      dataUrl: "Build/WebglBuilds.data",
-      frameworkUrl: "Build/WebglBuilds.framework.js",
-      codeUrl: "Build/WebglBuilds.wasm",
+      dataUrl: "Build/TictacToe.data",
+      frameworkUrl: "Build/TictacToe.framework.js",
+      codeUrl: "Build/TictacToe.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "TicTacToeDemo",
