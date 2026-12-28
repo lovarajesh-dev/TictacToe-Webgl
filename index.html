@@ -6,20 +6,44 @@
   <title>TicTacToeDemo</title>
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #171c25; }
-    /* The canvas always fills whatever it is embedded in (window, iframe, phone). */
-    #unity-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: block; background: #171c25; }
-    #loading { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
+    /* Column layout: [ game fills the remaining space ] [ optional ad strip at the bottom ] */
+    #app { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; }
+    #game { position: relative; flex: 1 1 auto; min-height: 0; }
+    #unity-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; background: #171c25; }
+
+    #loading { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column;
                align-items: center; justify-content: center; color: #cfd8d3; font: 16px system-ui, Segoe UI, sans-serif; }
     #bar { width: 220px; height: 6px; margin-top: 12px; background: #2b3340; border-radius: 3px; overflow: hidden; }
     #fill { height: 100%; width: 0; background: #2b8f75; }
+
+    /* Ad strip: hidden unless ADS_ENABLED is true (or ?ads=preview). 90px = 728x90 leaderboard, 50px = 320x50 mobile banner. */
+    #ad-slot { display: none; flex: 0 0 auto; height: 90px; align-items: center; justify-content: center; overflow: hidden;
+               background: #10141b; border-top: 1px solid #2b3340; }
+    body.ads #ad-slot { display: flex; }
+    #ad-slot .placeholder { color: #6b7685; font: 13px system-ui, Segoe UI, sans-serif; }
+    @media (max-width: 760px) { #ad-slot { height: 50px; } }
   </style>
 </head>
 <body>
-  <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <div id="loading"><div id="loading-text">Loading game...</div><div id="bar"><div id="fill"></div></div></div>
+  <div id="app">
+    <div id="game">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="loading"><div id="loading-text">Loading game...</div><div id="bar"><div id="fill"></div></div></div>
+    </div>
+
+    <!-- AD SLOT. Paste your ad network's tag inside this div (see notes), and set ADS_ENABLED = true below. -->
+    <div id="ad-slot"></div>
+  </div>
 
   <script src="Build/WebglBuilds.loader.js"></script>
   <script>
+    var ADS_ENABLED = false;                       // flip to true when a real ad tag is in #ad-slot
+    var preview = /[?&]ads=preview/.test(location.search);
+    if (ADS_ENABLED || preview) {
+      document.body.classList.add("ads");
+      if (preview) document.getElementById("ad-slot").innerHTML = '<span class="placeholder">Ad space (728x90 / 320x50)</span>';
+    }
+
     var loading = document.getElementById("loading");
     var fill = document.getElementById("fill");
     createUnityInstance(document.querySelector("#unity-canvas"), {
